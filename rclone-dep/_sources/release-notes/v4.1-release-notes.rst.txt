@@ -88,6 +88,13 @@ first time in this release. These contributions span the ``ondemand``, ``ood_cor
 * ``Pennswood`` made their first contribution in `ood-documentation#1203 <https://github.com/OSC/ood-documentation/pull/1203>`_
 
 
+Patch Releases and Updates
+--------------------------
+
+For information on patch releases following the initial 4.1 release, including bug fixes, security updates, and other changes,
+see the `Open OnDemand 4.1 release announcement thread <https://discourse.openondemand.org/t/open-ondemand-4-1-release/4750>`_ on Discourse.
+
+
 Known issues
 ------------
 
@@ -120,6 +127,30 @@ to patch their systems.
 Breaking Changes and Deprecations
 ---------------------------------
 
+``update_ood_portal`` now requires ``oidc_crypto_passphrase`` when using OIDC.
+..............................................................................
+
+.. include:: ../authentication/oidc_crypto.inc
+
+NGINX logs no longer widely readable.
+.....................................
+
+RHEL systems now ``chown`` ``/var/log/ondemand-nginx`` to ``ondemand-nginx:ondemand-nginx``
+ownership. You may view :ref:`nginx-logs` for details on how to apply a FACL for staff
+to get access to these logs.
+
+Slurm clusters now specify cluster
+..................................
+
+Some Slurm commands like ``sacctmgr`` now pass the ``cluster`` argument
+to better isolate the information returned. The value passed is the configuration's
+filename.
+
+This means that the ``ClusterName`` configuration in Slurm should now match the
+OnDemand's cluster configuration filename.
+
+For example, if ``ClusterName=owens`` in the clusters' ``.conf`` file the
+Open OnDemand cluster configuration file should be ``owens.yml``.
 
 NodeJS breaking change
 ......................
@@ -500,6 +531,13 @@ indentation.
 This is most relevant to languages that rely on consistent indentation, most notably Python 
 and YAML. For YAML files, only soft tabs are syntactically supported. Python recommends soft tabs for new 
 projects, but will not allow mixing of hard and soft tabs within a project.
+
+File Integration with Other Applications
+........................................
+
+In version 4.1 we've added the ability to :ref:`files_select_target_extended`. This is enabled
+through the :ref:`files_select_target configuration <files_select_target>`.  More information
+is provided in the links above.
 
 .. _project-manager-note:
 

@@ -178,7 +178,6 @@ Currently only the dashboard uses the colors in the navbar.
 
 .. list-table:: Branding
    :header-rows: 1
-   :stub-columns: 1
 
    * - Feature
      - Property
@@ -244,7 +243,6 @@ These URLs can be specified, which will appear in the Help menu and on other loc
 
 .. list-table:: Dashboard URLs
    :header-rows: 1
-   :stub-columns: 1
 
    * - Name
      - Environment variable
@@ -417,6 +415,23 @@ If you access the Dashboard, and it crashes, then you may have made a mistake
 in ``ood.rb`` file, whose code is run during the initialization of the Rails
 app.
 
+.. _files_select_target_extended:
+
+Send File Data to Another Application
+-------------------------------------
+
+The file browser application in Open OnDemand may be configured to allow users
+to send file data to other applications. This may be convenient for application
+developers that don't want to write or maintain their own file browsing implementation
+and instead rely on the built in capabilities of Open OnDemand.
+
+The payload sent to other applications is file metadata like the owner, size, path
+and so on, not the file contents.
+
+Centers may enable this through the :ref:`files_select_target configuration <files_select_target>`.
+When enabled, the file browser will show a new button for users to press and send data
+to the desired URL.
+
 .. include:: customizations/profiles.inc
 
 .. include:: customizations/main-navigation.inc
@@ -488,8 +503,8 @@ the following lines to a specific profile in your :ref:`ondemand-d-ymls`.
 
 .. code-block::
 
-  download_dir_max:8589934592
-  download_file_max:5368709120
+  download_dir_max: 8589934592
+  download_file_max: 5368709120
 
 .. warning::
    This configuration value is expected to be numbers only (no characters)
@@ -993,7 +1008,6 @@ In each default translation dictionary file the values that are most site-specif
 
 .. list-table:: OnDemand Locale Files
   :header-rows: 1
-  :stub-columns: 1
 
   * - File path
     - App
@@ -1154,8 +1168,12 @@ The format is given as:
      "file_limit": 10
    }
 
-Where ``block_usage`` and ``file_usage`` are the disk resource usages attributed to
-the specified user only.
+This object is for an individual, but still displays total usage for the path.
+In this example above ``block_usage`` and ``file_usage`` are the disk resource
+usages for the user ``user1`` specifically.  ``total_block_usage`` and
+``total_file_usage`` are the *total* disk resource usages for the path
+``/path/to/volume2``.
+
 
 .. note:: For each user with resources under this ``fileset``, the above object will be repeated with just ``user``, ``block_usage``, and ``file_usage`` changing.
 
